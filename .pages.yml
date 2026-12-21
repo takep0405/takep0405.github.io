@@ -1,0 +1,613 @@
+settings:
+  content:
+    merge: true
+  cache: true
+
+media:
+  - name: images
+    label: Images
+    input: assets/images
+    output: /assets/images
+    categories: [image]
+    rename: safe
+
+  - name: documents
+    label: Documents
+    input: assets/documents
+    output: /assets/documents
+    extensions: [pdf, doc, docx, ppt, pptx, txt, odt, odp]
+    rename: safe
+
+  - name: files
+    label: Files
+    input: assets/files
+    output: /assets/files
+    rename: safe
+
+components:
+  link:
+    type: object
+    fields:
+      - name: label
+        label: Label
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: url
+        label: URL
+        type: string
+
+  layout:
+    type: select
+    options:
+      values:
+        - single
+        - splash
+        - archive
+        - home
+        - collection
+        - categories
+        - tags
+        - posts
+        - search
+
+  header:
+    type: object
+    fields:
+      - name: image
+        label: Header Image
+        type: image
+      - name: teaser
+        label: Teaser Image
+        type: image
+      - name: overlay_image
+        label: Overlay Image
+        type: image
+      - name: overlay_color
+        label: Overlay Color
+        type: string
+      - name: overlay_filter
+        label: Overlay Filter
+        type: string
+      - name: caption
+        label: Caption
+        type: string
+
+  article:
+    type: object
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+
+      - name: date
+        label: Date
+        type: date
+
+      - name: last_modified_at
+        label: Last Modified
+        type: date
+
+      - name: excerpt
+        label: Excerpt
+        type: text
+
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+
+      - name: layout
+        label: Layout
+        component: layout
+
+      - name: permalink
+        label: Permalink
+        type: string
+
+      - name: author_profile
+        label: Author Profile
+        type: boolean
+
+      - name: read_time
+        label: Reading Time
+        type: boolean
+
+      - name: toc
+        label: Table of Contents
+        type: boolean
+
+      - name: toc_label
+        label: TOC Label
+        type: string
+
+      - name: toc_icon
+        label: TOC Icon
+        type: string
+
+      - name: toc_sticky
+        label: Sticky TOC
+        type: boolean
+
+      - name: share
+        label: Share Buttons
+        type: boolean
+
+      - name: related
+        label: Related Posts
+        type: boolean
+
+      - name: comments
+        label: Comments
+        type: boolean
+
+      - name: classes
+        label: CSS Classes
+        type: string
+        list: true
+
+      - name: header
+        label: Header
+        component: header
+
+      - name: body
+        label: Body
+        type: rich-text
+
+content:
+  - name: site_settings
+    label: Site Settings
+    type: file
+    path: _config.yml
+    operations: false
+    fields:
+      - name: title
+        label: Site Title
+        type: string
+        required: true
+
+      - name: title_separator
+        label: Title Separator
+        type: string
+
+      - name: subtitle
+        label: Subtitle
+        type: string
+
+      - name: masthead_title
+        label: Masthead Title
+        type: string
+
+      - name: name
+        label: Site Owner
+        type: string
+
+      - name: description
+        label: Description
+        type: text
+
+      - name: email
+        label: Email
+        type: string
+
+      - name: locale
+        label: Locale
+        type: select
+        options:
+          values:
+            - ja-JP
+            - en-US
+            - en-GB
+
+      - name: timezone
+        label: Timezone
+        type: string
+
+      - name: url
+        label: Site URL
+        type: string
+
+      - name: baseurl
+        label: Base URL
+        type: string
+
+      - name: search
+        label: Search
+        type: boolean
+
+      - name: search_full_content
+        label: Full Content Search
+        type: boolean
+
+      - name: words_per_minute
+        label: Words per Minute
+        type: number
+
+      - name: repository
+        label: Repository
+        type: string
+
+  - name: appearance
+    label: Appearance
+    type: file
+    path: _config.yml
+    operations: false
+    fields:
+      - name: minimal_mistakes_skin
+        label: Theme Skin
+        type: select
+        options:
+          values:
+            - default
+            - air
+            - aqua
+            - contrast
+            - dark
+            - dirt
+            - neon
+            - mint
+            - plum
+            - sunrise
+
+      - name: logo
+        label: Site Logo
+        type: image
+
+      - name: teaser
+        label: Default Teaser Image
+        type: image
+
+      - name: breadcrumbs
+        label: Breadcrumbs
+        type: boolean
+
+  - name: profile
+    label: Profile
+    type: file
+    path: _config.yml
+    operations: false
+    fields:
+      - name: author
+        label: Author
+        type: object
+        fields:
+          - name: name
+            label: Name
+            type: string
+
+          - name: avatar
+            label: Avatar
+            type: image
+
+          - name: bio
+            label: Biography
+            type: text
+
+          - name: location
+            label: Location
+            type: string
+
+          - name: email
+            label: Email
+            type: string
+
+          - name: links
+            label: Links
+            component: link
+            list: true
+
+  - name: navigation
+    label: Navigation
+    type: file
+    path: _data/navigation.yml
+    operations: false
+    fields:
+      - name: main
+        label: Main Navigation
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+
+          - name: url
+            label: URL
+            type: string
+            required: true
+
+  - name: footer
+    label: Footer
+    type: file
+    path: _config.yml
+    operations: false
+    fields:
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: links
+            label: Links
+            component: link
+            list: true
+
+  - name: post_settings
+    label: Post Settings
+    type: file
+    path: _config.yml
+    operations: false
+    fields:
+      - name: paginate
+        label: Posts per Page
+        type: number
+
+      - name: paginate_path
+        label: Pagination Path
+        type: string
+
+      - name: future
+        label: Publish Future Posts
+        type: boolean
+
+  - name: page_settings
+    label: Page Settings
+    type: file
+    path: _config.yml
+    operations: false
+    fields:
+      - name: defaults
+        label: Front Matter Defaults
+        type: object
+        list: true
+        fields:
+          - name: scope
+            label: Scope
+            type: object
+            fields:
+              - name: path
+                label: Path
+                type: string
+
+              - name: type
+                label: Content Type
+                type: string
+
+          - name: values
+            label: Default Values
+            type: object
+            fields:
+              - name: layout
+                label: Layout
+                component: layout
+
+              - name: author_profile
+                label: Author Profile
+                type: boolean
+
+              - name: read_time
+                label: Reading Time
+                type: boolean
+
+              - name: comments
+                label: Comments
+                type: boolean
+
+              - name: share
+                label: Share Buttons
+                type: boolean
+
+              - name: related
+                label: Related Posts
+                type: boolean
+
+              - name: toc
+                label: Table of Contents
+                type: boolean
+
+              - name: toc_sticky
+                label: Sticky TOC
+                type: boolean
+
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    filename:
+      template: "{year}-{month}-{day}-{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [title, date, categories]
+      sort: [date, title]
+      search: [title, categories, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: last_modified_at
+        label: Last Modified
+        type: date
+      - name: excerpt
+        label: Excerpt
+        type: text
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: layout
+        label: Layout
+        component: layout
+      - name: permalink
+        label: Permalink
+        type: string
+      - name: author_profile
+        label: Author Profile
+        type: boolean
+      - name: read_time
+        label: Reading Time
+        type: boolean
+      - name: toc
+        label: Table of Contents
+        type: boolean
+      - name: toc_label
+        label: TOC Label
+        type: string
+      - name: toc_icon
+        label: TOC Icon
+        type: string
+      - name: toc_sticky
+        label: Sticky TOC
+        type: boolean
+      - name: share
+        label: Share Buttons
+        type: boolean
+      - name: related
+        label: Related Posts
+        type: boolean
+      - name: comments
+        label: Comments
+        type: boolean
+      - name: classes
+        label: CSS Classes
+        type: string
+        list: true
+      - name: header
+        label: Header
+        component: header
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: drafts
+    label: Drafts
+    type: collection
+    path: _drafts
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [title, date]
+      search: [title]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: excerpt
+        label: Excerpt
+        type: text
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: layout
+        label: Layout
+        component: layout
+      - name: author_profile
+        label: Author Profile
+        type: boolean
+      - name: read_time
+        label: Reading Time
+        type: boolean
+      - name: toc
+        label: Table of Contents
+        type: boolean
+      - name: toc_sticky
+        label: Sticky TOC
+        type: boolean
+      - name: share
+        label: Share Buttons
+        type: boolean
+      - name: related
+        label: Related Posts
+        type: boolean
+      - name: comments
+        label: Comments
+        type: boolean
+      - name: header
+        label: Header
+        component: header
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: _pages
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [title, permalink, layout]
+      search: [title, permalink]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: permalink
+        label: Permalink
+        type: string
+      - name: layout
+        label: Layout
+        component: layout
+      - name: excerpt
+        label: Excerpt
+        type: text
+      - name: author_profile
+        label: Author Profile
+        type: boolean
+      - name: toc
+        label: Table of Contents
+        type: boolean
+      - name: toc_label
+        label: TOC Label
+        type: string
+      - name: toc_sticky
+        label: Sticky TOC
+        type: boolean
+      - name: share
+        label: Share Buttons
+        type: boolean
+      - name: comments
+        label: Comments
+        type: boolean
+      - name: classes
+        label: CSS Classes
+        type: string
+        list: true
+      - name: header
+        label: Header
+        component: header
+      - name: body
+        label: Body
+        type: rich-text
